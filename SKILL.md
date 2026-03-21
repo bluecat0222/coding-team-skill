@@ -45,8 +45,9 @@ Ask the user for the following. Use defaults where noted if user doesn't specify
 | Backend | codex | gpt-5.4 |
 | Reviewer | codex | gpt-5.4 |
 | QC + DevOps | codex | gpt-5.4-mini |
-| UI/UX | gemini | gemini-3.1-pro |
 | Docs | claude | claude-sonnet-4-6 |
+
+UI/UX design uses Stitch skills (`stitch-design`, `design-md`, `enhance-prompt`) instead of ACP spawn. No model configuration needed.
 
 User can override any role's agentId and model.
 

@@ -84,8 +84,17 @@ sessions_spawn({
 | Backend | `{{BACKEND_AGENT}}` | {{BACKEND_MODEL}} | Backend code (APIs, DB, Edge Functions) |
 | Reviewer | `{{REVIEWER_AGENT}}` | {{REVIEWER_MODEL}} | Code review |
 | QC + DevOps | `{{QC_AGENT}}` | {{QC_MODEL}} | Write tests, run tests, deploy if pass |
-| UI/UX | `{{UIUX_AGENT}}` | {{UIUX_MODEL}} | UI spec design |
 | Docs | `{{DOCS_AGENT}}` | {{DOCS_MODEL}} | Documentation, lessons-learned |
+
+### UI/UX Design (via Stitch skills — no ACP spawn needed)
+
+Instead of spawning a UI/UX ACP, use the installed Stitch skills directly:
+1. Use `stitch-design` skill to generate UI mockups from PRD
+2. Use `design-md` skill to produce DESIGN.md (design system file)
+3. Use `enhance-prompt` skill to refine vague design requirements
+4. Export design as reference for Frontend ACP
+
+Stitch outputs HTML/React + DESIGN.md. For SwiftUI projects, Frontend ACP uses the design as visual reference and writes SwiftUI code.
 
 ---
 
@@ -120,7 +129,7 @@ bugs/
 | Backend | `docs/backend-spec.md`, `docs/api-contract.md`, `bugs/backend-bugs.md` |
 | Reviewer | list changed files in the task string, `docs/api-contract.md`, relevant spec |
 | QC + DevOps | `docs/test-plan.md`, build/test commands |
-| UI/UX | `docs/prd.md`, target platform, design guidelines |
+| UI/UX (Stitch) | Use `stitch-design` skill with `docs/prd.md` as input, output to `docs/` |
 | Docs | `docs/prd.md`, changed features, relevant specs |
 
 ---
